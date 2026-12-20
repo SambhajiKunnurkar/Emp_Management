@@ -1,0 +1,16 @@
+# .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+appsettings.Development.json
+
+# Node / React
+node_modules/
+dist/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
