@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: #F7F6F2;
+  --color-surface: #FFFFFF;
+  --color-ink: #141715;
+  --color-muted: #5C635E;
+  --color-border-subtle: #E5E3DC;
+  --color-forest: #112A22;
+  --color-forest-light: #1C4236;
+  --color-terracotta: #D96B27;
+  --color-sage: #E8EFEA;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out both;
+}
