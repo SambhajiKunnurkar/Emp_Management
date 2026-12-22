@@ -5,19 +5,13 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import EmployeeList from './pages/EmployeeList';
+import EmployeeForm from './pages/EmployeeForm';
+import EmployeeDetails from './pages/EmployeeDetails';
 import Departments from './pages/Departments';
 import Profile from './pages/Profile';
 import Unauthorized from './pages/Unauthorized';
 import NotFound from './pages/NotFound';
-
-function Placeholder({ title }) {
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-2xl font-bold text-[var(--color-ink)]">{title}</h1>
-      <p className="mt-2 text-sm text-[var(--color-muted)]">Coming up in the next commit.</p>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -41,7 +35,31 @@ export default function App() {
               path="/employees"
               element={
                 <ProtectedRoute>
-                  <Placeholder title="Employees" />
+                  <EmployeeList />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/employees/add"
+              element={
+                <ProtectedRoute allowedRoles={['Admin']}>
+                  <EmployeeForm />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/employees/edit/:id"
+              element={
+                <ProtectedRoute allowedRoles={['Admin']}>
+                  <EmployeeForm />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/employees/:id"
+              element={
+                <ProtectedRoute>
+                  <EmployeeDetails />
                 </ProtectedRoute>
               }
             />
