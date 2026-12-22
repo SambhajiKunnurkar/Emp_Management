@@ -6,6 +6,9 @@ obj/
 .vs/
 appsettings.Development.json
 
+publish/
+publish.zip
+
 # Node / React
 node_modules/
 dist/
